@@ -11,7 +11,7 @@ export default [
   },
   {
     id: 3,
-    color: "#EEEC79",
+    color: "#63DEED",
     on: true
   },
   {
@@ -21,7 +21,7 @@ export default [
   },
   {
     id: 5,
-    color: "#63DEED",
+    color: "#EEEC79",
     on: false
   },
   {

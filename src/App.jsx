@@ -1,15 +1,46 @@
 import { useState } from "react";
 import "./App.css";
 import paddData from "./padd";
+import Padd from "./Components/Padd";
 
-function App() {
+function App({ darkmode }) {
   const [padds, setPadds] = useState(paddData);
+
+  function handleClicked(id) {
+    setPadds((prevPadds) => {
+      return prevPadds.map((padd) => {
+        return padd.id === id ? { ...padd, on: !padd.on } : padd;
+      });
+    });
+  }
+
   const paddItems = padds.map((padd) => (
-    <button key={padd.id} style={{ width: "100px", height: "100px" }}></button>
+    <Padd
+      key={padd.id}
+      padd={padd}
+      darkmode={darkmode}
+      on={padd.on}
+      id={padd.id}
+      handleClicked={handleClicked}
+    />
   ));
+
   return (
     <>
-      <div className="paddContainer">{paddItems}</div>
+      <header style={{ textAlign: "center", color: "white" }}>
+        <h1>Color Padds</h1>
+      </header>
+      <div
+        className="paddContainer"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          flexWrap: "wrap",
+        }}
+      >
+        {paddItems}
+      </div>
     </>
   );
 }
